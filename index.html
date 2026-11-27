@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-size="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Banana Leaves – Price Cheat Sheet</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8CA912">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="intro"><img src="logo.png" alt="Banana Leaves"><p>Price Cheat Sheet</p></div>
+
+<header class="top">
+  <img class="logo" src="logo.png" alt="Banana Leaves">
+  <div class="search">
+    <input id="q" type="search" placeholder="Search item, e.g. sardines" autocomplete="off" aria-label="Search items">
+  </div>
+  <div class="tools">
+    <button id="sizeBtn" title="Change text size">A</button>
+    <button id="themeBtn" title="Switch light / high-contrast dark">◐ Contrast</button>
+    <button id="editBtn">✏️ Edit Mode</button>
+    <button id="menuBtn">⚙️ Settings</button>
+  </div>
+</header>
+
+<div class="bar">
+  <nav id="cats" aria-label="Categories"></nav>
+  <label class="sort">Sort by
+    <select id="sort">
+      <option value="name">Name (A–Z)</option>
+      <option value="price">Price (low to high)</option>
+      <option value="new">Newest added</option>
+    </select>
+  </label>
+</div>
+
+<div class="layout">
+  <main>
+    <div id="editBar" hidden>
+      <span>Edit Mode is on. Tap a card to change it.</span>
+      <div><button id="catBtn">🏷️ Manage Categories</button><button id="addBtn" class="primary">+ Add Item</button></div>
+    </div>
+    <div id="grid"></div>
+    <p id="empty" hidden>No items found. Try another word or category.</p>
+    <nav id="pager" hidden aria-label="Pages"></nav>
+  </main>
+
+  <aside id="order" aria-label="Order list">
+    <h2>Order list</h2>
+    <ul id="list"></ul>
+    <div class="foot">
+      <div class="total"><span>Total</span><strong id="total">₱0.00</strong></div>
+      <details id="calc">
+        <summary>Change calculator</summary>
+        <label>Cash given (₱)<input id="cash" inputmode="decimal" placeholder="0"></label>
+        <div class="quick">
+          <button data-v="20">₱20</button><button data-v="50">₱50</button><button data-v="100">₱100</button>
+          <button data-v="200">₱200</button><button data-v="500">₱500</button><button data-v="1000">₱1,000</button>
+        </div>
+        <div id="change" class="change"></div>
+      </details>
+      <button id="clear" class="red">Clear / Reset</button>
+    </div>
+  </aside>
+</div>
+
+<dialog id="itemDlg">
+  <form id="itemForm">
+    <h2 id="dlgTitle">Add item</h2>
+    <label>Item name<input id="fName" required maxlength="40"></label>
+    <div class="row2">
+      <label>Price (₱)<input id="fPrice" type="number" min="0" step="0.25" inputmode="decimal" required></label>
+      <label>Size / unit<input id="fUnit" maxlength="24" placeholder="per piece, 350ml"></label>
+    </div>
+    <div class="row2">
+      <label>Category<select id="fCat"></select></label>
+      <label>Emoji (if no photo)<input id="fEmoji" maxlength="4" placeholder="🍪"></label>
+    </div>
+    <div class="photoRow">
+      <div id="fPrev" class="ph"></div>
+      <div class="stack">
+        <label class="btn">Upload photo<input id="fFile" type="file" accept="image/*" hidden></label>
+        <button type="button" id="fNoPhoto">Remove photo</button>
+      </div>
+    </div>
+    <label class="chk"><input id="fFav" type="checkbox"> Best seller (show first)</label>
+    <div class="acts"><button type="button" id="fCancel">Cancel</button><button class="primary">Save item</button></div>
+  </form>
+</dialog>
+
+<dialog id="setDlg">
+  <h2>Settings</h2>
+  <label>Edit Mode PIN (4 digits, leave empty for no PIN)
+    <input id="pinIn" inputmode="numeric" maxlength="4" pattern="\d{4}" placeholder="No PIN"></label>
+  <button id="pinSave" class="primary">Save PIN</button>
+  <label>Items per page
+    <select id="ppSel"><option>8</option><option>12</option><option>16</option><option>24</option></select></label>
+  <h3>Backup</h3>
+  <p class="note">Items are saved in this browser. Export a backup file to keep them safe.</p>
+  <div class="acts left">
+    <button id="exportBtn">Export backup</button>
+    <label class="btn">Import backup<input id="importFile" type="file" accept="application/json" hidden></label>
+    <button id="resetBtn">Restore starter items</button>
+  </div>
+  <div class="acts"><button id="setClose" class="primary">Done</button></div>
+</dialog>
+
+<dialog id="pinDlg">
+  <form id="pinForm">
+    <h2>Enter PIN</h2>
+    <input id="pinTry" type="password" inputmode="numeric" maxlength="4" aria-label="PIN">
+    <p id="pinErr" class="err" hidden>Wrong PIN. Try again.</p>
+    <div class="acts"><button type="button" id="pinCancel">Cancel</button><button class="primary">Unlock</button></div>
+  </form>
+</dialog>
+
+<dialog id="catDlg">
+  <h2>Manage Categories</h2>
+  <p class="note">Pick an emoji and a name. Items in a deleted category move to "Others".</p>
+  <div id="catRows"></div>
+  <div class="acts left"><button id="catAdd">+ Add category</button></div>
+  <div class="acts"><button id="catCancel">Cancel</button><button id="catSave" class="primary">Save categories</button></div>
+</dialog>
+
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
